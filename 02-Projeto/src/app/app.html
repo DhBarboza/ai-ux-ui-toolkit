@@ -1,0 +1,33 @@
+<aside class="sidebar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <span class="brand-name">Banco Digital</span>
+  </div>
+
+  <nav aria-label="Navegação principal">
+    <ul class="nav-list">
+      <li class="nav-item">
+        <a
+          class="nav-link"
+          routerLink="/pix"
+          routerLinkActive="nav-link--active"
+        >
+          Pix
+        </a>
+      </li>
+      <li class="nav-item">
+        <a
+          class="nav-link"
+          routerLink="/extrato"
+          routerLinkActive="nav-link--active"
+        >
+          Extrato
+        </a>
+      </li>
+    </ul>
+  </nav>
+</aside>
+
+<main class="content">
+  <router-outlet />
+</main>
