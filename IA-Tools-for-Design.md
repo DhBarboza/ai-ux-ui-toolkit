@@ -599,3 +599,80 @@ nx g @nx/js:library shared-types --buildable
 | Which unit test runner would you like to use?             | `jest`          |
 
 **Resultado esperado:** biblioteca `shared-types` criada e preparada para compartilhar interfaces, tipos e estruturas de dados entre as aplicações Angular e NestJS.
+
+#### 1.8. Execução da alicação
+
+**Comando executado:**
+
+```bash
+nx run-many -t serve -p api frontend
+```
+
+**Descrição dos parâmetros:**
+
+| Parâmetro           | Finalidade                                                              |
+| ------------------- | ----------------------------------------------------------------------- |
+| `run-many`          | Executa um determinado alvo em múltiplos projetos do monorepo.          |
+| `-t` (`--targets`)  | Define o alvo que será executado. Neste caso, `serve`.                  |
+| `-p` (`--projects`) | Define os projetos nos quais o alvo será executado: `api` e `frontend`. |
+
+**Resultado esperado:**
+
+Inicia simultaneamente os servidores de desenvolvimento das aplicações:
+
+- **API (`api`):** aplicação back-end desenvolvida com NestJS.
+- **Frontend (`frontend`):** aplicação front-end desenvolvida com Angular.
+
+Esse comando permite executar as duas aplicações em paralelo a partir da raiz do monorepo, facilitando o desenvolvimento e os testes de integração.
+
+#### 1.9. Configuração do MCP Server do Nx
+
+O MCP Server do Nx permite que agentes de IA consultem informações sobre a estrutura do monorepo e interajam com os recursos do Nx por meio de ferramentas disponibilizadas pelo servidor.
+
+**Etapas de configuração:**
+
+1. Abrir a paleta de comandos do VS Code com `Ctrl + Shift + P`.
+2. Pesquisar e selecionar `MCP Servers`.
+3. Selecionar `Open Settings`.
+4. Abrir a opção `View raw config`.
+5. Adicionar a configuração do servidor `nx-mcp` ao arquivo de configuração:
+
+```json
+{
+  "mcpServers": {
+    "nx-mcp": {
+      "command": "npx",
+      "args": ["-y", "nx-mcp@latest", "C:/caminho/do/seu/workspace"]
+    }
+  }
+}
+```
+
+**Parâmetros da configuração:**
+
+| Parâmetro                     | Finalidade                                                                                       |
+| ----------------------------- | ------------------------------------------------------------------------------------------------ |
+| `mcpServers`                  | Define os servidores MCP configurados.                                                           |
+| `nx-mcp`                      | Identificador do servidor MCP do Nx.                                                             |
+| `command`                     | Comando utilizado para iniciar o servidor. Neste caso, `npx`.                                    |
+| `-y`                          | Confirma automaticamente a instalação/execução do pacote solicitado pelo `npx`.                  |
+| `nx-mcp@latest`               | Pacote do servidor MCP do Nx, utilizando a versão mais recente disponível.                       |
+| `C:/caminho/do/seu/workspace` | Caminho absoluto da pasta raiz do monorepo. Deve ser substituído pelo caminho real do workspace. |
+
+**Prompt utilizado para validar a integração:**
+
+```md
+Consulte o MCP do Nx para mapear nossos projetos.
+
+Identifique a biblioteca shared-types.
+
+Crie uma interface SpeakerDTO estrita (TypeScript) dentro dessa biblioteca. Esta interface deve conter:
+
+- id (string)
+- name (string)
+- email (string)
+- talkTitle (string)
+- isGDE (boolean)
+
+Não modifique absolutamente nada nos apps frontend ou api.
+```
