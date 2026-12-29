@@ -470,3 +470,106 @@ Entre seus principais recursos, destacam-se:
 - Suporte à organização de projetos em larga escala.
 
 A plataforma também disponibiliza o **Nx Cloud**, um serviço complementar que oferece recursos de cache remoto e otimização de pipelines de CI/CD, contribuindo para acelerar os processos de integração e entrega contínua.
+
+## A FUNDAÇÃO ENTERPRISE (NX MONOREPO, MCP E EXECUÇÃO) -
+
+### Configuração do ambiente e criação do Monorepo
+
+#### 1.1. Instalação do Nx CLI
+
+Instalação global do Nx para permitir a execução de comandos pelo terminal.
+
+```bash
+npm install -g nx@latest
+```
+
+- `-g`: instalação global.
+- `nx@latest`: versão mais recente do Nx.
+
+#### 1.2. Criação do workspace
+
+Criação do Monorepo com o nome `03-Projeto`, que centralizará as aplicações.
+
+```bash
+npx create-nx-workspace@latest projeto-cfp --preset=apps --nxCloud=skip
+```
+
+```bash
+cd projeto-cfp/
+```
+
+- `03-Projeto`: nome da pasta do workspace.
+- `--preset=apps`: estrutura inicial voltada a aplicações.
+- `--nxCloud=skip`: ignora a configuração do Nx Cloud.
+
+**Observação:** recomenda-se manter o nome interno do pacote compatível com o padrão NPM, como `projeto-cfp`.
+
+#### 1.3. Instalação dos plugins
+
+Instalação dos plugins necessários para integrar Angular, NestJS e JavaScript/TypeScript ao Nx.
+
+```bash
+npm install -D @nx/angular @nx/nest @nx/js
+```
+
+- `@nx/angular`: gerenciamento de aplicações Angular.
+- `@nx/nest`: gerenciamento de aplicações NestJS.
+- `@nx/js`: ferramentas para projetos JavaScript e TypeScript.
+- `-D`: instala como dependência de desenvolvimento.
+
+#### 1.4. Criação da aplicação Angular
+
+Geração do front-end da plataforma.
+
+```bash
+nx g @nx/angular:application frontend --routing=true --style=css --standalone=true --strict=true
+```
+
+**Descrição dos parâmetros:**
+
+| Parâmetro           | Finalidade                                 |
+| ------------------- | ------------------------------------------ |
+| `frontend`          | Nome da aplicação.                         |
+| `--routing=true`    | Habilita rotas.                            |
+| `--style=css`       | Define CSS para estilização.               |
+| `--standalone=true` | Utiliza componentes Standalone.            |
+| `--strict=true`     | Habilita verificações rigorosas de código. |
+
+**Interações solicitadas pelo terminal:**
+
+- **Unit Test Runner:** `vitest-angular`
+- **E2E Test Runner:** `playwright`
+- **Bundler:** `esbuild`
+- **SSR / SSG:** `false`
+
+O Vitest executará os testes unitários e o Playwright será utilizado nos testes de ponta a ponta.
+
+#### 1.5. Criação da aplicação NestJS
+
+Geração do back-end responsável pelas regras de negócio, processamento e comunicação com o banco de dados.
+
+```bash
+nx g @nx/nest:application api --frontendProject=frontend --strict
+```
+
+**Descrição dos parâmetros:**
+
+- `api`: nome da aplicação.
+- `--frontendProject=frontend`: informa o projeto Angular associado.
+- `--strict`: habilita verificações rigorosas de TypeScript.
+
+**Interações solicitadas pelo terminal:**
+
+- **Linter:** `eslint`
+- **Unit Test Runner:** `jest`
+
+O ESLint realiza a análise estática e padronização do código. O Jest executa os testes unitários do back-end.
+
+#### 1.7. Resultado esperado
+
+Monorepo configurado com duas aplicações:
+
+- **Frontend (Angular):** interface e interação com os usuários.
+- **API (NestJS):** regras de negócio e processamento das informações.
+
+Ambas serão gerenciadas pelo Nx dentro do mesmo repositório, permitindo centralizar o desenvolvimento, a execução e os testes.
