@@ -565,7 +565,7 @@ nx g @nx/nest:application api --frontendProject=frontend --strict
 
 O ESLint realiza a análise estática e padronização do código. O Jest executa os testes unitários do back-end.
 
-#### 1.7. Resultado esperado
+#### 1.6. Resultado esperado
 
 Monorepo configurado com duas aplicações:
 
@@ -573,3 +573,29 @@ Monorepo configurado com duas aplicações:
 - **API (NestJS):** regras de negócio e processamento das informações.
 
 Ambas serão gerenciadas pelo Nx dentro do mesmo repositório, permitindo centralizar o desenvolvimento, a execução e os testes.
+
+#### 1.7. Criação da biblioteca compartilhada (Shared Types)
+
+Criação de uma biblioteca para centralizar tipos, interfaces e contratos de dados compartilhados entre o front-end e o back-end, evitando duplicidade de definições.
+
+**Comando:**
+
+```bash
+nx g @nx/js:library shared-types --buildable
+```
+
+**Descrição dos parâmetros:**
+
+- `@nx/js:library`: gerador de bibliotecas JavaScript/TypeScript.
+- `shared-types`: nome da biblioteca.
+- `--buildable`: permite compilar a biblioteca de forma independente.
+
+**Opções selecionadas no terminal:**
+
+| Pergunta                                                  | Opção escolhida |
+| --------------------------------------------------------- | --------------- |
+| Which bundler would you like to use to build the library? | `esbuild`       |
+| Which linter would you like to use?                       | `eslint`        |
+| Which unit test runner would you like to use?             | `jest`          |
+
+**Resultado esperado:** biblioteca `shared-types` criada e preparada para compartilhar interfaces, tipos e estruturas de dados entre as aplicações Angular e NestJS.
