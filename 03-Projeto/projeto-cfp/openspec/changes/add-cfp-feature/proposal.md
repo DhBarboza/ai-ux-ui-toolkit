@@ -17,9 +17,11 @@ O projeto precisa de um módulo completo de submissão de palestras (Call for Pa
 ## Capabilities
 
 ### New Capabilities
+
 - `cfp-submission`: Fluxo completo de submissão de palestras (Call for Papers), cobrindo o contrato `SpeakerDTO`, validação estrita de entrada na API NestJS, formulário acessível (WAI-ARIA) com estado reativo via Signals no Angular e testes unitários correspondentes.
 
 ### Modified Capabilities
+
 <!-- Nenhuma capability existente em openspec/specs/ é alterada. -->
 
 ## Impact

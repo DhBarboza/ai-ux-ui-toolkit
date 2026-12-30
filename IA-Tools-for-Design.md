@@ -796,6 +796,13 @@ Qualidade (Testes Unitários Obrigatórios): O plano DEVE prever a criação de 
 Gere os arquivos proposal.md, design.md e o tasks.md. Não escreva nenhum código de aplicação ou teste ainda.
 ```
 
+### Artefatos Gerados
+
+- [proposal.md](file:///home/atom/projects/ai-ux-ui-toolkit/03-Projeto/projeto-cfp/openspec/changes/add-cfp-feature/proposal.md): Define a motivação, o escopo da capability `cfp-submission`, o uso de `SpeakerDTO` em [speaker.dto.ts](file:///home/atom/projects/ai-ux-ui-toolkit/03-Projeto/projeto-cfp/shared-types/src/lib/speaker.dto.ts) (`@projeto-cfp/shared-types`) e o mapeamento para a estrutura real do repositório (`frontend/`, `api/` e `shared-types/`).
+- [spec.md](file:///home/atom/projects/ai-ux-ui-toolkit/03-Projeto/projeto-cfp/openspec/changes/add-cfp-feature/specs/cfp-submission/spec.md): Especifica os requisitos observáveis e cenários testáveis do contrato `SpeakerDTO`, validação estrita (`400 Bad Request`), estado inicial/bloqueio do botão de envio e conformidade WAI-ARIA.
+- [design.md](file:///home/atom/projects/ai-ux-ui-toolkit/03-Projeto/projeto-cfp/openspec/changes/add-cfp-feature/design.md): Detalha as decisões técnicas para `CreateSpeakerDto` com `class-validator` + `ValidationPipe` no NestJS, Standalone Component com Angular Signals e WAI-ARIA no `frontend/`, além da estratégia de testes com Jest (incluindo o ajuste necessário no `frontend/`, que atualmente usa `@angular/build:unit-test` com `vitest/globals`).
+- [tasks.md](file:///home/atom/projects/ai-ux-ui-toolkit/03-Projeto/projeto-cfp/openspec/changes/add-cfp-feature/tasks.md): Lista de tarefas ordenadas por dependência, com critérios de verificação e cobertura obrigatória de testes unitários em Jest para `api/` e `frontend/`.
+
 ### Outputs:
 
 ```md
@@ -806,4 +813,4 @@ Gere os arquivos proposal.md, design.md e o tasks.md. Não escreva nenhum códig
 - openspec/changes/add-cfp-feature/tasks.md
 ```
 
-### Spec-1:
+### Spec-2:
