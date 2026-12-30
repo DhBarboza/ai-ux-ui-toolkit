@@ -783,3 +783,27 @@ openspec init --tools antigravity
 ```plaintext
 /opsx:explore Leia a estrutura atual do nosso Nx Monorepo via MCP. Verifique onde estão os apps api e frontend, e confirme a existência da biblioteca shared-types com o nosso SpeakerDTO. Apenas mapeie a topologia, não sugira código.
 ```
+
+### Spec-1:
+
+```plaintext
+/opsx:new change-id: add-cfp-feature
+Objetivo: Implementar o módulo de submissão de palestras (Call for Papers). Regras Estritas de Arquitetura:
+Frontend: Angular 21 em apps/frontend. Uso obrigatório de Standalone Components, Signals para gestão de estado e WAI-ARIA para acessibilidade.
+Backend: NestJS em apps/api. Uso de @Body() com validação estrita via class-validator.
+Shared: Ambos devem consumir o contrato SpeakerDTO exportado da lib shared-types.
+Qualidade (Testes Unitários Obrigatórios): O plano DEVE prever a criação de testes com Jest. O NestJS precisa de testes garantindo que payloads inválidos sejam rejeitados (400 Bad Request). O Angular precisa de testes validando o estado inicial do Signal e o bloqueio do botão de envio.
+Gere os arquivos proposal.md, design.md e o tasks.md. Não escreva nenhum código de aplicação ou teste ainda.
+```
+
+### Outputs:
+
+```md
+- openspec/changes/add-cfp-feature/.openspec.yaml
+- openspec/changes/add-cfp-feature/design.md
+- openspec/changes/add-cfp-feature/proposal.md
+- openspec/changes/add-cfp-feature/specs/cfp-submission/spec.md
+- openspec/changes/add-cfp-feature/tasks.md
+```
+
+### Spec-1:
