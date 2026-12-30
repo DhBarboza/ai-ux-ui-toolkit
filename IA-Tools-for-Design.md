@@ -676,3 +676,104 @@ Crie uma interface SpeakerDTO estrita (TypeScript) dentro dessa biblioteca. Esta
 
 Não modifique absolutamente nada nos apps frontend ou api.
 ```
+
+## SPEC-DRIVEN DEVELOPMENT COM OPENSPEC
+
+Antes de iniciar o desenvolvimento das funcionalidades, será adotada a abordagem **Spec-Driven Development (SDD)**, ou Desenvolvimento Orientado a Especificações.
+
+### Contextualização
+
+No desenvolvimento de software com agentes de inteligência artificial, é importante evitar o uso de instruções excessivamente genéricas, como simplesmente solicitar:
+
+> Crie um sistema de gerenciamento de eventos técnicos.
+
+Embora os modelos de linguagem atuais sejam capazes de desenvolver funcionalidades completas de ponta a ponta, uma solicitação tão abrangente deixa muitas decisões em aberto. Isso aumenta a possibilidade de interpretações equivocadas, alucinações, implementações inconsistentes e retrabalho, além de elevar o consumo de tokens.
+
+Uma abordagem mais eficiente consiste em dividir o desenvolvimento em etapas menores, utilizando prompts objetivos e bem estruturados, com definição de papel, regras, contexto e formato de saída.
+
+Entretanto, para funcionalidades mais complexas, é possível ir além dos prompts individuais e utilizar o **Spec-Driven Development**.
+
+### O que é Spec-Driven Development?
+
+É uma abordagem de desenvolvimento na qual as especificações são elaboradas antes da implementação do código. Essas especificações orientam os agentes de IA durante o planejamento, a arquitetura, a implementação e os testes das funcionalidades.
+
+Em geral, são utilizados documentos Markdown (`.md`) para registrar e organizar as informações necessárias ao desenvolvimento.
+
+Entre os principais artefatos estão:
+
+| Artefato     | Finalidade                                                                                                               |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------ |
+| Requirements | Documenta os requisitos funcionais, não funcionais e as regras de negócio da funcionalidade.                             |
+| Design       | Define as decisões técnicas e arquiteturais, como tecnologias, estrutura, banco de dados e estratégias de implementação. |
+| Tasks        | Organiza as atividades e etapas necessárias para implementar a funcionalidade, incluindo orientações para os testes.     |
+
+Esses documentos funcionam como uma referência para os agentes, reduzindo ambiguidades e permitindo que o desenvolvimento siga um direcionamento previamente estabelecido.
+
+### Ferramentas disponíveis
+
+Existem diferentes ferramentas que auxiliam na aplicação do Spec-Driven Development:
+
+- **Spec Kit:** ferramenta open source desenvolvida pelo GitHub e sua comunidade, que auxilia na criação e organização de especificações para orientar o desenvolvimento com IA.
+- **Kiro:** IDE da AWS com recursos de agentes de IA e desenvolvimento orientado a especificações.
+- **OpenSpec:** ferramenta open source mantida pela comunidade, utilizada para estruturar especificações e orientar agentes de IA durante o desenvolvimento.
+
+#### Ferramenta escolhida para o projeto
+
+Neste projeto, será utilizada a **OpenSpec** como ferramenta de apoio ao Spec-Driven Development.
+
+A proposta é utilizar a ferramenta em conjunto com os modelos de linguagem e agentes de IA para elaborar as especificações das funcionalidades antes de iniciar sua implementação.
+
+Dessa forma, as especificações também passam a ser artefatos importantes do projeto, pois documentam o que foi planejado, quais decisões foram tomadas e como cada funcionalidade deve se comportar.
+
+**Benefícios esperados:**
+
+- Maior clareza sobre o que deve ser desenvolvido.
+- Redução de ambiguidades e alucinações dos agentes.
+- Melhor organização e divisão das tarefas.
+- Maior consistência entre arquitetura, código e requisitos.
+- Redução de retrabalho e consumo desnecessário de tokens.
+- Documentação técnica que pode ser consultada e evoluída ao longo do projeto.
+
+### 1.1. Instalação da OpenSpec
+
+Para utilizar o Spec-Driven Development no projeto, será instalada globalmente a ferramenta OpenSpec por meio do gerenciador de pacotes NPM.
+
+**Comando executado:**
+
+```bash
+npm install -g @fission-ai/openspec@latest
+```
+
+**Descrição dos parâmetros:**
+
+| Parâmetro              | Finalidade                                                                            |
+| ---------------------- | ------------------------------------------------------------------------------------- |
+| `npm install`          | Instala um pacote por meio do gerenciador de pacotes NPM.                             |
+| `-g`                   | Realiza a instalação global, permitindo utilizar a ferramenta em diferentes projetos. |
+| `@fission-ai/openspec` | Identifica o pacote da ferramenta OpenSpec.                                           |
+| `@latest`              | Instala a versão mais recente disponível do pacote.                                   |
+
+### 1.2. Inicialização da OpenSpec no projeto
+
+Após a instalação, será inicializada a estrutura de configuração da OpenSpec no projeto, integrando-a à ferramenta de desenvolvimento Antigravity.
+
+**Comando executado:**
+
+```bash
+openspec init --tools antigravity
+```
+
+**Descrição dos parâmetros:**
+
+| Parâmetro     | Finalidade                                                                     |
+| ------------- | ------------------------------------------------------------------------------ |
+| `openspec`    | Executa a interface de linha de comando da OpenSpec.                           |
+| `init`        | Inicializa a estrutura e os arquivos de configuração da ferramenta no projeto. |
+| `--tools`     | Define a ferramenta de desenvolvimento que será integrada à OpenSpec.          |
+| `antigravity` | Identifica o Antigravity como ferramenta de integração.                        |
+
+**Contexto da execução:**
+
+- **Projeto:** `erp-platform`
+- **Branch:** `main`
+- **Ferramenta integrada:** Antigravity
