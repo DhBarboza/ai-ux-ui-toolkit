@@ -1,0 +1,149 @@
+<section class="cfp-container" aria-labelledby="cfp-heading">
+  <header class="cfp-header">
+    <h1 id="cfp-heading">Submissão de Palestras (CFP)</h1>
+    <p class="cfp-subtitle">
+      Preencha os dados abaixo para enviar sua proposta. Campos marcados com
+      <span aria-hidden="true">*</span>
+      <span class="sr-only">asterisco</span> são obrigatórios.
+    </p>
+  </header>
+
+  <form
+    class="cfp-form"
+    novalidate
+    [attr.aria-busy]="isSubmitting()"
+    (submit)="onSubmit($event)"
+  >
+    <div class="field-group">
+      <label for="cfp-name">
+        Nome completo <span class="required-mark" aria-hidden="true">*</span>
+      </label>
+      <input
+        id="cfp-name"
+        name="name"
+        type="text"
+        autocomplete="name"
+        [value]="name()"
+        [disabled]="isSubmitting()"
+        aria-required="true"
+        [attr.aria-invalid]="showNameError() ? 'true' : 'false'"
+        [attr.aria-describedby]="showNameError() ? 'cfp-name-error' : null"
+        (input)="onNameInput($event)"
+        (blur)="markTouched('name')"
+      />
+      @if (showNameError()) {
+        <p
+          id="cfp-name-error"
+          class="field-error"
+          role="alert"
+          aria-live="polite"
+        >
+          {{ errors().name }}
+        </p>
+      }
+    </div>
+
+    <div class="field-group">
+      <label for="cfp-email">
+        E-mail <span class="required-mark" aria-hidden="true">*</span>
+      </label>
+      <input
+        id="cfp-email"
+        name="email"
+        type="email"
+        autocomplete="email"
+        [value]="email()"
+        [disabled]="isSubmitting()"
+        aria-required="true"
+        [attr.aria-invalid]="showEmailError() ? 'true' : 'false'"
+        [attr.aria-describedby]="showEmailError() ? 'cfp-email-error' : null"
+        (input)="onEmailInput($event)"
+        (blur)="markTouched('email')"
+      />
+      @if (showEmailError()) {
+        <p
+          id="cfp-email-error"
+          class="field-error"
+          role="alert"
+          aria-live="polite"
+        >
+          {{ errors().email }}
+        </p>
+      }
+    </div>
+
+    <div class="field-group">
+      <label for="cfp-talk-title">
+        Título da palestra
+        <span class="required-mark" aria-hidden="true">*</span>
+      </label>
+      <input
+        id="cfp-talk-title"
+        name="talkTitle"
+        type="text"
+        [value]="talkTitle()"
+        [disabled]="isSubmitting()"
+        aria-required="true"
+        [attr.aria-invalid]="showTalkTitleError() ? 'true' : 'false'"
+        [attr.aria-describedby]="
+          showTalkTitleError() ? 'cfp-talk-title-error' : null
+        "
+        (input)="onTalkTitleInput($event)"
+        (blur)="markTouched('talkTitle')"
+      />
+      @if (showTalkTitleError()) {
+        <p
+          id="cfp-talk-title-error"
+          class="field-error"
+          role="alert"
+          aria-live="polite"
+        >
+          {{ errors().talkTitle }}
+        </p>
+      }
+    </div>
+
+    <div class="field-group field-checkbox">
+      <input
+        id="cfp-is-gde"
+        name="isGDE"
+        type="checkbox"
+        [checked]="isGDE()"
+        [disabled]="isSubmitting()"
+        (change)="onIsGdeChange($event)"
+      />
+      <label for="cfp-is-gde">Sou Google Developer Expert (GDE)</label>
+    </div>
+
+    <div class="form-actions">
+      <button
+        type="submit"
+        class="submit-button"
+        [disabled]="isSubmitDisabled()"
+        [attr.aria-busy]="isSubmitting()"
+        [attr.aria-disabled]="isSubmitDisabled()"
+      >
+        {{ isSubmitting() ? 'Enviando...' : 'Enviar proposta' }}
+      </button>
+    </div>
+
+    @if (isSubmitting()) {
+      <p class="sr-only" role="status" aria-live="polite">
+        Enviando proposta de palestra...
+      </p>
+    }
+
+    @if (submittedSpeaker(); as speaker) {
+      <div class="feedback feedback-success" role="status" aria-live="polite">
+        Proposta "{{ speaker.talkTitle }}" enviada com sucesso para
+        {{ speaker.name }}.
+      </div>
+    }
+
+    @if (submitError(); as error) {
+      <div class="feedback feedback-error" role="alert" aria-live="assertive">
+        {{ error }}
+      </div>
+    }
+  </form>
+</section>
