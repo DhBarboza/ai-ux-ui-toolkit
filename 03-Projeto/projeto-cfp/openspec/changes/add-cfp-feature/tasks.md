@@ -2,14 +2,14 @@
 
 ## 1. Setup e Dependências
 
-- [ ] 1.1 Instalar `class-validator` e `class-transformer` no `package.json` raiz e verificar que `npm ls class-validator class-transformer` resolve sem erros.
-- [ ] 1.2 Validar o contrato `SpeakerDTO` em `shared-types/src/lib/speaker.dto.ts` e garantir sua exportação em `shared-types/src/index.ts`, verificando com `npx nx test shared-types` e `npx nx build shared-types` (ou typecheck).
+- [x] 1.1 Instalar `class-validator` e `class-transformer` no `package.json` raiz e verificar que `npm ls class-validator class-transformer` resolve sem erros.
+- [x] 1.2 Validar o contrato `SpeakerDTO` em `shared-types/src/lib/speaker.dto.ts` e garantir sua exportação em `shared-types/src/index.ts`, verificando com `npx nx test shared-types` e `npx nx build shared-types` (ou typecheck).
 
 ## 2. Backend NestJS (`api`) e Testes Unitários com Jest
 
-- [ ] 2.1 Criar `CreateSpeakerDto` em `api/src/app/cfp/dto/create-speaker.dto.ts` implementando `Omit<SpeakerDTO, 'id'>` (importado de `@projeto-cfp/shared-types`) com decorators estritos do `class-validator` (`@IsString()`, `@IsNotEmpty()`, `@IsEmail()`, `@IsBoolean()`) e verificar compilação TypeScript sem erros.
-- [ ] 2.2 Criar `CfpService` (`api/src/app/cfp/cfp.service.ts`), `CfpController` (`api/src/app/cfp/cfp.controller.ts` com `@Post()` usando `@Body() dto: CreateSpeakerDto` e `@Get()`) e `CfpModule` (`api/src/app/cfp/cfp.module.ts`), registrando `CfpModule` em `api/src/app/app.module.ts` e habilitando `ValidationPipe({ whitelist: true, forbidNonWhitelisted: true, transform: true })`; verificar que `npx nx build api` conclui com sucesso.
-- [ ] 2.3 Criar testes unitários em Jest (`api/src/app/cfp/cfp.controller.spec.ts` e `api/src/app/cfp/cfp.service.spec.ts`) validando criação de `SpeakerDTO` válido e garantindo que payloads inválidos (campos vazios/ausentes, e-mail inválido, `isGDE` não booleano e propriedades extras não permitidas) sejam rejeitados com `400 Bad Request` (`BadRequestException` via `ValidationPipe`); verificar passando `npx nx test api`.
+- [x] 2.1 Criar `CreateSpeakerDto` em `api/src/app/cfp/dto/create-speaker.dto.ts` implementando `Omit<SpeakerDTO, 'id'>` (importado de `@projeto-cfp/shared-types`) com decorators estritos do `class-validator` (`@IsString()`, `@IsNotEmpty()`, `@IsEmail()`, `@IsBoolean()`) e verificar compilação TypeScript sem erros.
+- [x] 2.2 Criar `CfpService` (`api/src/app/cfp/cfp.service.ts`), `CfpController` (`api/src/app/cfp/cfp.controller.ts` com `@Post()` usando `@Body() dto: CreateSpeakerDto` e `@Get()`) e `CfpModule` (`api/src/app/cfp/cfp.module.ts`), registrando `CfpModule` em `api/src/app/app.module.ts` e habilitando `ValidationPipe({ whitelist: true, forbidNonWhitelisted: true, transform: true })`; verificar que `npx nx build api` conclui com sucesso.
+- [x] 2.3 Criar testes unitários em Jest (`api/src/app/cfp/cfp.controller.spec.ts` e `api/src/app/cfp/cfp.service.spec.ts`) validando criação de `SpeakerDTO` válido e garantindo que payloads inválidos (campos vazios/ausentes, e-mail inválido, `isGDE` não booleano e propriedades extras não permitidas) sejam rejeitados com `400 Bad Request` (`BadRequestException` via `ValidationPipe`); verificar passando `npx nx test api`.
 
 ## 3. Frontend Angular (`frontend`), WAI-ARIA e Testes Unitários com Jest
 
