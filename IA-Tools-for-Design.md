@@ -639,12 +639,12 @@ O MCP Server do Nx permite que agentes de IA consultem informações sobre a est
 
 ```json
 {
-  "mcpServers": {
-    "nx-mcp": {
-      "command": "npx",
-      "args": ["-y", "nx-mcp@latest", "C:/caminho/do/seu/workspace"]
+    "mcpServers": {
+        "nx-mcp": {
+            "command": "npx",
+            "args": ["-y", "nx-mcp@latest", "C:/caminho/do/seu/workspace"]
+        }
     }
-  }
 }
 ```
 
@@ -813,4 +813,85 @@ Gere os arquivos proposal.md, design.md e o tasks.md. Não escreva nenhum códig
 - openspec/changes/add-cfp-feature/tasks.md
 ```
 
-### Spec-2:
+## ORQUESTRAÇÃO PARALELA (ISOLAMENTO FÍSICO E OPENSPEC APPLY)
+
+**Preparação para desenvolvimento paralelo com múltiplos agentes**
+
+Nesta etapa, será utilizada uma abordagem mais avançada de desenvolvimento com agentes de inteligência artificial: a execução simultânea de dois agentes, responsáveis por diferentes partes da aplicação.
+
+A proposta é dividir o desenvolvimento da funcionalidade entre:
+
+- **Agente de Back-end:** responsável pela implementação da API, utilizando NestJS.
+- **Agente de Front-end:** responsável pela implementação da interface, utilizando Angular.
+
+Ambos os agentes trabalharão em paralelo, mas com responsabilidades e áreas de atuação distintas.
+
+Executar múltiplos agentes simultaneamente exige organização para evitar conflitos entre alterações, sobreposição de responsabilidades e modificações indevidas nos mesmos arquivos.
+
+Para isso, será necessário estabelecer um isolamento adequado do trabalho de cada agente, permitindo que as implementações sejam realizadas de forma independente e posteriormente integradas.
+
+Embora nesta aula seja utilizado o Antigravity com o Gemini, essa abordagem também pode ser aplicada em outras ferramentas e agentes, como Codex e Claude, desde que ofereçam suporte à execução paralela.
+
+Será preparada a estrutura de branches do Git.
+
+O projeto encontra-se inicialmente na branch `main`. Entretanto, desenvolver diretamente nessa branch não é a abordagem recomendada para trabalhos colaborativos ou funcionalidades independentes.
+
+A utilização de branches permite separar as alterações, facilitar a revisão do código e controlar a integração das implementações.
+
+Nesta etapa, a intenção é preparar o isolamento das atividades de Front-end e Back-end, evitando que os agentes concorram diretamente pelas mesmas alterações.
+
+**Fluxo de trabalho:**
+
+1. Preparar uma branch para o desenvolvimento da funcionalidade.
+2. Separar as atividades de Front-end e Back-end.
+3. Executar os agentes em paralelo, respeitando suas respectivas responsabilidades.
+4. Revisar as alterações realizadas por cada agente.
+5. Integrar as implementações após as validações.
+
+#### 1.1. Criação de Worktrees para isolamento dos agentes
+
+Para permitir o desenvolvimento paralelo por dois agentes de IA, serão utilizados **Git Worktrees**, criando diretórios independentes vinculados a branches específicas.
+
+**Comandos:**
+
+```bash
+git worktree add ../worktrees/cfp-api -b ai/feat-cfp-api
+git worktree add ../worktrees/cfp-ui -b ai/feat-cfp-ui
+```
+
+em caso de ropistório com o ".git" em outra raiz:
+
+```bash
+git worktree add --no-checkout ../worktrees/cfp-api -b ai/feat-cfp-api
+git -C ../worktrees/cfp-api sparse-checkout set 03-Projeto/projeto-cfp
+git -C ../worktrees/cfp-api checkout
+
+git worktree add --no-checkout ../worktrees/cfp-ui -b ai/feat-cfp-ui
+git -C ../worktrees/cfp-ui sparse-checkout set 03-Projeto/projeto-cfp
+git -C ../worktrees/cfp-ui checkout
+```
+
+**Estrutura criada:**
+
+| Worktree  | Branch            | Responsabilidade                        |
+| --------- | ----------------- | --------------------------------------- |
+| `cfp-api` | `ai/feat-cfp-api` | Desenvolvimento do Back-end (NestJS).   |
+| `cfp-ui`  | `ai/feat-cfp-ui`  | Desenvolvimento do Front-end (Angular). |
+
+**Resultado:** cada agente poderá trabalhar em seu próprio diretório e branch, reduzindo a concorrência por arquivos e facilitando a integração posterior das implementações.
+
+### API:
+
+#### Spec:
+
+```plaintext
+/opsx:apply add-cfp-feature --filter="backend,shared"
+```
+
+### UI:
+
+#### Spec:
+
+```plaintext
+/opsx:apply add-cfp-feature --filter="frontend"
+```
